@@ -1,0 +1,127 @@
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #007bff;
+  text-align: center;
+}
+
+h2 {
+  margin: 24px 0 10px;
+  font-size: 1.3rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.fila {
+  display: flex;
+  gap: 8px;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+input,
+select {
+  flex: 1;
+  min-width: 0;
+}
+
+.cantidad {
+  flex: 0 0 90px;
+}
+
+button {
+  background: #007bff;
+  border-color: #007bff;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+form > button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.secundario {
+  margin-top: 10px;
+  background: #fff;
+  color: #0056b3;
+}
+
+ul {
+  list-style: none;
+}
+
+.participantes {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.participantes li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 10px;
+  overflow-wrap: anywhere;
+}
+
+.quitar {
+  padding: 2px 10px;
+  background: none;
+  border: none;
+  color: #b00020;
+}
+
+.participantes .vacio {
+  color: #666;
+  padding: 10px;
+}
+
+.grupos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.grupos section {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin-top: 10px;
+  color: #b00020;
+}
+
+.aviso {
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #fff3cd;
+  border-radius: 5px;
+}

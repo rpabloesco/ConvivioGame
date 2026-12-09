@@ -1,0 +1,18 @@
+const fs = require('fs');
+const code = fs.readFileSync('registro_jugadores.html', 'utf8').split('<script>')[1].split('</script>')[0];
+const els = {};
+const el = () => ({ value: '', textContent: '', className: '', appendChild() {}, prepend() {}, focus() {} });
+const document = { getElementById: id => els[id] ||= el(), createElement: el };
+const store = {};
+const localStorage = { getItem: k => store[k] || null, setItem: (k, v) => store[k] = v, removeItem: k => delete store[k] };
+const api = new Function('document', 'localStorage', 'navigator', code + ';return {procesar, crearCSV, registros: () => registros}')(document, localStorage, {});
+document.getElementById('nombre').value = 'Ana';
+api.procesar('INICIO\r');
+document.getElementById('nombre').value = 'Luis';
+api.procesar('GANO,8,8\r');
+api.procesar('INICIO\r');
+api.procesar('PERDIO,3,8\r');
+api.procesar('basura');
+api.procesar('GANO');
+console.log(api.registros().length);
+console.log(api.crearCSV());

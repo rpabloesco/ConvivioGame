@@ -1,0 +1,92 @@
+<main>
+  <h1>Generador de Grupos</h1>
+
+  @if (!room.connected()) {
+    <p class="aviso" role="status">Sin conexión con el servidor…</p>
+  }
+
+  <form (ngSubmit)="add()">
+    <label for="nombre">Nombre</label>
+    <div class="fila">
+      <input
+        id="nombre"
+        name="nombre"
+        autocomplete="off"
+        placeholder="Ingresa tu nombre"
+        [maxlength]="maxLength"
+        [(ngModel)]="name"
+      />
+      <button type="submit" [disabled]="!room.connected() || !name().trim()">Agregar</button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <h2>Participantes ({{ room.state().participants.length }})</h2>
+  <ul class="participantes">
+    @for (person of room.state().participants; track person) {
+      <li>
+        <span>{{ person }}</span>
+        <button
+          type="button"
+          class="quitar"
+          [attr.aria-label]="'Quitar a ' + person"
+          [disabled]="!room.connected()"
+          (click)="remove(person)"
+        >
+          ×
+        </button>
+      </li>
+    } @empty {
+      <li class="vacio">Todavía no hay nadie.</li>
+    }
+  </ul>
+  <button
+    type="button"
+    class="secundario"
+    [disabled]="!room.connected() || room.state().participants.length === 0"
+    (click)="clear()"
+  >
+    Vaciar lista
+  </button>
+
+  <h2>Formar grupos</h2>
+  <form (ngSubmit)="generate()">
+    <div class="fila">
+      <select name="modo" aria-label="Forma de dividir" [(ngModel)]="mode">
+        <option value="count">Número de grupos</option>
+        <option value="size">Máximo de personas por grupo</option>
+      </select>
+      <input
+        type="number"
+        name="valor"
+        aria-label="Cantidad"
+        class="cantidad"
+        min="1"
+        step="1"
+        [(ngModel)]="value"
+      />
+    </div>
+    <button type="submit" [disabled]="!room.connected() || room.state().participants.length === 0">
+      Generar grupos
+    </button>
+  </form>
+
+  @if (room.state().groups.length) {
+    <h2>Grupos</h2>
+    <div class="grupos">
+      @for (group of room.state().groups; track $index) {
+        <section>
+          <h3>Grupo {{ $index + 1 }}</h3>
+          <ul>
+            @for (person of group; track person) {
+              <li>{{ person }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  }
+</main>

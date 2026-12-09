@@ -1,0 +1,48 @@
+{
+  "name": "teamdivider",
+  "version": "2.0.0",
+  "description": "Aplicacion web para separar en grupos",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rpabloesco/TeamDivider.git"
+  },
+  "license": "ISC",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "ng": "ng",
+    "start": "ng build && node server/index.ts",
+    "dev": "ng serve",
+    "dev:server": "node --watch-path=server --watch-path=shared server/index.ts",
+    "build": "ng build",
+    "typecheck": "tsc -p tsconfig.server.json",
+    "test": "ng test --watch=false && node --test \"server/**/*.test.ts\""
+  },
+  "packageManager": "npm@11.19.1",
+  "dependencies": {
+    "@angular/common": "^22.2.0",
+    "@angular/compiler": "^22.2.0",
+    "@angular/core": "^22.2.0",
+    "@angular/forms": "^22.2.0",
+    "@angular/platform-browser": "^22.2.0",
+    "express": "^5.1.0",
+    "rxjs": "~7.8.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.2.6",
+    "@angular/cli": "^22.2.6",
+    "@angular/compiler-cli": "^22.2.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "jsdom": "^30.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  }
+}
